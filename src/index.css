@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+/* BARIS WAJIB: Memaksa Tailwind v4 untuk menggunakan tombol Toggle Dark Mode kita */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary: #6366f1;
+  --color-secondary: #2dd4bf;
+  --color-dark-bg: #0f172a;
+  --color-dark-card: #1e293b;
+  --color-light-bg: #f8fafc;
+
+  --font-display: "Poppins", sans-serif;
+  --font-body: "Nunito", sans-serif;
+
+  --animate-wave: wave 2.5s infinite;
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes wave {
+    0% {
+      transform: rotate(0deg);
+    }
+    10% {
+      transform: rotate(14deg);
+    }
+    20% {
+      transform: rotate(-8deg);
+    }
+    30% {
+      transform: rotate(14deg);
+    }
+    40% {
+      transform: rotate(-4deg);
+    }
+    50% {
+      transform: rotate(10deg);
+    }
+    60%,
+    100% {
+      transform: rotate(0deg);
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-15px);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-[var(--color-light-bg)] text-gray-700 font-body;
+    transition:
+      background-color 0.4s ease,
+      color 0.4s ease;
+    background-image: radial-gradient(
+      rgba(99, 102, 241, 0.08) 1px,
+      transparent 1px
+    );
+    background-size: 24px 24px;
+  }
+
+  .dark body {
+    @apply bg-[var(--color-dark-bg)] text-gray-300;
+    background-image: radial-gradient(
+      rgba(255, 255, 255, 0.03) 1px,
+      transparent 1px
+    );
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: "Poppins", sans-serif;
+  }
+
+  /* Animasi Scroll Reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+    transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+  }
+  .reveal.active {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  .delay-100 {
+    transition-delay: 100ms;
+  }
+  .delay-200 {
+    transition-delay: 200ms;
+  }
+  .delay-300 {
+    transition-delay: 300ms;
+  }
+  .delay-400 {
+    transition-delay: 400ms;
+  }
+
+  /* Navbar Shadow */
+  .nav-scrolled {
+    box-shadow:
+      0 10px 25px -5px rgba(0, 0, 0, 0.1),
+      0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  }
+}
